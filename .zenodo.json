@@ -1,0 +1,55 @@
+{
+  "title": "Lower bounds for the strong maximal operator on weighted spaces in all dimensions, and explicit constants in the kinetic transfer of regularity",
+  "description": "<p>Paper and Lean 4 formalisation, in two independent parts. Part I extends a construction of A. K. Lerner (arXiv:2609.14008, n = p = 2): for every n at least 2 and 1 &lt; p &lt; infinity there are weights w on R^n with arbitrarily large rectangular A_p characteristic [w] for which the norm of the strong maximal operator on L^p(w) is at least c [w]^(1/(p-1)) (log [w])^((n-1)/p). The optimal upper bound is not known. Part II concerns the inequality of P. Auscher (arXiv:2611.30703) which bounds |D_x|^(ab/(a+b)) f in L^2 by |D_v|^b f and |T|^a f, where T = d_t + v.grad_x. We record explicit constants for all a, b &gt; 0, obtained from the classical localisation argument of Faris and Price, and the optimal constant one for a = b = 1. The theorems are formalised in Lean 4 with Mathlib for Lebesgue measure and all functions in L^2, with the three norms in Part II defined through the Fourier transform; the optimality of the constant one in the kinetic inequality is proved in the paper only.</p>",
+  "version": "1.0.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "access_right": "open",
+  "creators": [
+    {
+      "name": "Serikov, Dmitry"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "strong maximal operator",
+    "rectangular A_p weights",
+    "uncertainty inequalities",
+    "kinetic equations",
+    "transfer of regularity",
+    "Lean 4",
+    "Mathlib"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/dimaq12/multidim-strong-maximal-and-kinetic-uncertainty-lean",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "arXiv:2609.14008",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "arXiv:2609.17246",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "arXiv:2611.30703",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://github.com/dimaq12/local-matrix-maximal-and-kinetic-transfer-lean",
+      "relation": "references",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://github.com/google-deepmind/formal-papers",
+      "relation": "references",
+      "resource_type": "software"
+    }
+  ]
+}

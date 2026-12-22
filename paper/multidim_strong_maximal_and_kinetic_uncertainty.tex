@@ -1,0 +1,454 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Lower bounds for the strong maximal operator on weighted spaces in all dimensions, and explicit constants in the kinetic transfer of regularity},
+  pdfauthor={Dmitry Serikov}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\lean}[1]{\nolinkurl{#1}}
+\newcommand{\leannote}[1]{\par\smallskip\noindent{\footnotesize\raggedright Lean: #1.\par}\smallskip}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\Ms}{M_{\mathrm s}}
+\newcommand{\Ap}{A_p^{\mathrm{str}}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\Norm}[1]{\bigl\lVert#1\bigr\rVert}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\ave}[1]{\langle#1\rangle}
+\newcommand{\br}{\mathbf r}
+\newcommand{\bu}{\mathbf u}
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\dist}{dist}
+
+\title[Strong maximal operator and kinetic transfer of regularity]{Lower bounds for the strong maximal operator on weighted spaces in all dimensions, and explicit constants in the kinetic transfer of regularity}
+\author{Dmitry Serikov}
+\email{dmitry.serikoff@gmail.com}
+\subjclass[2020]{Primary 42B25; Secondary 42B10, 35Q84, 35H10, 68V20}
+\keywords{strong maximal operator, rectangular $A_p$ weights, uncertainty inequalities, kinetic equations, transfer of regularity}
+\date{December 2026}
+
+\begin{document}
+\raggedbottom
+\setlength{\emergencystretch}{3em}
+\begin{abstract}
+The paper has two independent parts. In the first we consider the strong maximal operator $\Ms$ on $L^p(w)$ in dimension $n\ge2$. Lerner recently proved that for $n=p=2$ its norm is not bounded by a multiple of the rectangular $A_2$ characteristic: there are weights with arbitrarily large characteristic for which the norm is at least $c[w]\sqrt{\log[w]}$. We extend his construction to all $n\ge2$ and $1<p<\infty$ and obtain the lower bound $c\,[w]^{1/(p-1)}(\log[w])^{(n-1)/p}$, where $[w]$ is the rectangular $A_p$ characteristic. The optimal upper bound is not known. In the second part we consider the inequality of Auscher, which bounds the norm of $\abs{D_x}^{\alpha\beta/(\alpha+\beta)}f$ in $L^2$ by those of $\abs{D_v}^\beta f$ and $\abs{\partial_t+v\cdot\nabla_x}^\alpha f$. We record explicit constants for all $\alpha,\beta>0$, obtained from the classical localisation argument of Faris and Price, and for $\alpha=\beta=1$ we obtain the constant one, which is optimal. The theorems on the maximal operator and on the transfer of regularity are verified in Lean~4 for Lebesgue measure and all functions in $L^2$, with the three norms defined through the Fourier transform; the optimality of the constant one in the kinetic inequality is proved on paper only.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+\subsection{The strong maximal operator}
+Let $n\ge1$ and $1<p<\infty$. A \emph{box} is a product of $n$ bounded intervals of positive length, and $\ave g_R=\abs R^{-1}\int_Rg$. The strong maximal operator is
+\[
+\Ms f(x)=\sup_{R\ni x}\ave{\abs f}_R ,
+\]
+where $R$ runs through all boxes, and its natural class of weights is given by the characteristic
+\[
+[w]_{\Ap}=\sup_R\,\ave w_R\,\ave{w^{-1/(p-1)}}_R^{\,p-1}.
+\]
+A \emph{weight} is a measurable function $w\colon\R^n\to[0,\infty)$ which is positive almost everywhere. All weights constructed below are positive everywhere, and in the formal statements this is part of the assertions. The finiteness of $[w]_{\Ap}$ characterises the boundedness of $\Ms$ on $L^p(w)$; see Bagby and Kurtz~\cite{BK84}. For the maximal operator over cubes, Buckley~\cite{B93} proved that the norm on $L^p(w)$ is at most a constant times $[w]_{A_p}^{1/(p-1)}$, and that the power is optimal. For the strong maximal operator, iteration of the one-dimensional bound gives the power $n/(p-1)$, and Luque, P\'erez and Rela~\cite[Section~5]{LPR17} asked whether the power $1/(p-1)$ suffices.
+
+Two recent papers made progress. Lerner~\cite{L26} showed that the power $1/(p-1)$ does not suffice for $n=p=2$: there are weights $w$ on $\R^2$ with arbitrarily large characteristic such that
+\begin{equation}\label{eq:lerner}
+\norm{\Ms}_{L^2(w)\to L^2(w)}\ge c\,[w]_{A_2^{\mathrm{str}}}\sqrt{\log[w]_{A_2^{\mathrm{str}}}} .
+\end{equation}
+Ombrosi and Rey~\cite{OR26} improved the upper bound: the norm of $\Ms$ on $L^p(w)$ is at most a constant times $[w]_{\Ap}^{\alpha}$ with
+\begin{equation}\label{eq:or}
+\alpha=\frac n{p-1}-\frac{\lfloor n/2\rfloor}{2p(p-1)} .
+\end{equation}
+
+In \cite{L26} the case $n=p=2$ is treated. Here we treat all $n\ge2$ and $1<p<\infty$.
+
+\begin{theorem}\label{thm:main}
+Let $n\ge2$ and $1<p<\infty$. There are constants $c,C>0$ and $A_0>1$, depending only on $n$ and $p$, such that for every $A\ge A_0$ there is a weight $w$ on $\R^n$ with $A\le[w]_{\Ap}\le CA$ and
+\[
+\norm{\Ms}_{L^p(w)\to L^p(w)}\ge c\,[w]_{\Ap}^{\frac1{p-1}}\bigl(\log[w]_{\Ap}\bigr)^{\frac{n-1}p} .
+\]
+\end{theorem}
+\leannote{\lean{strong_maximal_lower_bound}}
+
+\begin{corollary}\label{cor:fail}
+Let $n\ge2$, $1<p<\infty$ and $s<\frac{n-1}p$. There is no constant $K$ such that
+\[
+\norm{\Ms}_{L^p(w)\to L^p(w)}\le K\,[w]_{\Ap}^{\frac1{p-1}}\bigl(1+\log[w]_{\Ap}\bigr)^s
+\]
+for all weights $w$ on $\R^n$ with finite characteristic. In particular the bound with the power $\frac1{p-1}$ alone fails for all $n\ge2$ and all $1<p<\infty$.
+\end{corollary}
+\leannote{\lean{no_smaller_power}}
+
+The theorem contains \eqref{eq:lerner}. It is compatible with \eqref{eq:or}, since $\alpha>\frac1{p-1}$ for $n\ge2$. There remains a gap between the powers $\frac1{p-1}$ and $\alpha$, and we do not know whether the lower bound has the right order; the exponent $\frac{n-1}p$ of the logarithm is what this construction with this test function gives.
+
+The proof follows \cite{L26}: a density $\sigma$ on a product of geometric partitions of $[0,1)$ is defined by a recurrence for its masses, and the operator is tested on $\sigma\1_Q$ for the smallest cell $Q$. The changes are the following. In place of the polynomials used in \cite{L26} we use a generating series with positive terms which is available in all dimensions (Section~\ref{sec:mass}). The number $D$ of scales is of order $\theta^{-1/(n-1)}$, so that for $n\ge3$ the relevant lattice points satisfy $\prod r_i\lesssim\theta^{-1}$, which is much larger than $D$; their number is found in Section~\ref{sec:count}. The averaging lemma and the reflection lemma of \cite{L26} are combined in one comparison of intervals (Section~\ref{sec:interval}). The rest is Section~\ref{sec:weight}.
+
+To our knowledge Theorem~\ref{thm:main} is new; no later version of \cite{L26} or \cite{OR26} had appeared by December 2026.
+
+\subsection{Kinetic transfer of regularity}
+For functions $f(t,x,v)$ on $\R\times\R^d\times\R^d$ let $T=\partial_t+v\cdot\nabla_x$. Regularity in $v$ and along $T$ implies regularity in $x$. Auscher~\cite{A26} proved that for all $\alpha,\beta>0$
+\begin{equation}\label{eq:auscher}
+\Norm{\abs{D_x}^{\frac{\alpha\beta}{\alpha+\beta}}f}_2\le C_{\alpha,\beta}\bigl(\norm{\abs{D_v}^\beta f}_2+\norm{\abs T^\alpha f}_2\bigr),
+\end{equation}
+where $\abs T$ is the absolute value of the skew-adjoint operator $T$. The case $\alpha=1$ follows from Bouchut's inequality~\cite{Bo02}, and the connection with uncertainty inequalities appears in Alexandre, Morimoto, Ukai, Xu and Yang~\cite{AMUXY}; we refer to \cite{A26} for the history. Auscher's proof is short: by the Galilean change of variables and the Fourier transform in $(x,v)$ the inequality is reduced, on each line, to the inequality
+\begin{equation}\label{eq:A}
+\norm u_2^2\le A_{\alpha,\beta}\bigl(\norm{\abs t^\beta u}_2^2+\norm{\abs{D_t}^\alpha u}_2^2\bigr),\qquad u\in L^2(\R).
+\end{equation}
+For \eqref{eq:A} he gives two proofs. One uses compactness and gives no constant. The other passes through the multiplicative form and the entropy inequality conjectured by Hirschman~\cite{H57} and proved, with the sharp constant, by Beckner~\cite{Be75} and Bia\l ynicki-Birula and Mycielski~\cite{BBM75}; it gives an explicit constant. Thus explicit constants for \eqref{eq:auscher} are already contained in \cite{A26}, although they are not stated there.
+
+The inequality \eqref{eq:A} for all $\alpha,\beta>0$ is the case $p=q=2$ of the theorem of Cowling and Price~\cite{CP84}. It also follows from the local uncertainty inequalities of Faris~\cite{F78} and Price~\cite{P83,P87}; see \cite[Section~4]{FS97}, where $u$ is cut off at $\abs t<r$, the inequality $\norm{\widehat u}_\infty\le\norm u_1$ is applied to the inner part and Chebyshev's inequality to the outer part. In Section~\ref{sec:line} we use this argument in a form in which the local term is absorbed by the left-hand side. It then applies to all $\alpha,\beta>0$ at once (including $\alpha=\tfrac12$) and to all $u\in L^2(\R)$, and it gives the constants of Theorem~\ref{thm:kin}.
+
+\begin{theorem}\label{thm:kin}
+Let $V$ be a finite-dimensional Euclidean space, for instance $\R^d$. For all $\alpha,\beta>0$ and all $f\in L^2(\R\times V\times V)$
+\[
+\Norm{\abs{D_x}^{\frac{\alpha\beta}{\alpha+\beta}}f}_2\le 2\Bigl(\frac8\pi\Bigr)^{\beta/2}\norm{\abs{D_v}^\beta f}_2+2\Bigl(\frac8\pi\Bigr)^{\alpha/2}\norm{\abs T^\alpha f}_2 .
+\]
+\end{theorem}
+\leannote{\lean{kinetic_transfer}}
+
+\begin{theorem}\label{thm:kinone}
+For all $f\in L^2(\R\times V\times V)$
+\[
+\Norm{\abs{D_x}^{1/2}f}_2^2\le\norm{\nabla_vf}_2^2+\norm{Tf}_2^2 .
+\]
+\end{theorem}
+\leannote{\lean{kinetic_transfer_one}}
+
+Norms which are infinite are allowed on the right. The constants in Theorem~\ref{thm:kin} are not sharp, and numerically those from the entropy inequality are better (Remark~\ref{rem:entropy}). The constant one in Theorem~\ref{thm:kinone} is optimal (Proposition~\ref{prop:opt}); the inequality rests on the classical inequality of Heisenberg, Pauli and Weyl, for which we give a proof by translations that applies to every $u\in L^2(\R)$ without an approximation argument (a proof by smoothing is formalised in~\cite{FP26}; see Section~\ref{sec:formal}). We did not find Theorem~\ref{thm:kinone} stated in the literature, but it follows at once from \cite[Section~2]{A26} and the classical inequality.
+
+\subsection{Formalisation}
+The results marked by a line ``Lean'' are verified in Lean~4 with the library Mathlib, and the repository is available at \url{https://github.com/dimaq12/multidim-strong-maximal-and-kinetic-uncertainty-lean}. The operator $\Ms$ is defined with all axis-parallel boxes in $\R^n$ and Lebesgue measure, and $[w]_{\Ap}$ as a supremum over all these boxes; the fractional operators are defined by the Fourier transform on $L^2$. No result from the literature is assumed. A companion formalisation~\cite{Ser26} treats the transfer of regularity in $L^p$ ($1\le p\le\infty$) for Nikolskii difference quotients along the free transport. Details of the definitions, the comparison with related Lean~4 formalisations~\cite{FP26,TauCeti}, and the full list of declarations (Appendix~\ref{app:declarations}) are given in Section~\ref{sec:formal}.
+
+\part*{Part I. The strong maximal operator}
+
+\section{The mass recurrence}\label{sec:mass}
+
+Fix $n\ge1$ and $0<\theta<1$. For $\br\in\N^n$, $\N=\{0,1,2,\dots\}$, put
+\begin{equation}\label{eq:S}
+S(\br)=(1-\theta)\sum_{k=0}^\infty\theta^k\prod_{i=1}^n\binom{r_i+k}k,\qquad
+m(\br)=\begin{cases}1,&\br=0,\\\theta S(\br),&\br\ne0.\end{cases}
+\end{equation}
+The series converges, since the product is at most $(k+1)^{r_1+\dots+r_n}$ by the inequality $\binom{a+b}b\le(a+1)^b$. All terms are positive, $S\ge1$ and $S(0)=1$. We write $\bu\le\br$ if $u_i\le r_i$ for all $i$.
+
+\begin{lemma}\label{lem:sum}
+For every $\br\in\N^n$, $\displaystyle\sum_{\bu\le\br}m(\bu)=S(\br)$.
+\end{lemma}
+\begin{proof}
+From $\sum_{u=0}^r\binom{u+k}k=\binom{r+k+1}{k+1}$ we get
+$\sum_{\bu\le\br}\prod_i\binom{u_i+k}k=\prod_i\binom{r_i+k+1}{k+1}$. Hence
+\[
+\sum_{\bu\le\br}\theta S(\bu)=(1-\theta)\sum_{k\ge0}\theta^{k+1}\prod_i\binom{r_i+k+1}{k+1}=S(\br)-(1-\theta).
+\]
+Since $m(0)=1=\theta S(0)+(1-\theta)$ and $m(\bu)=\theta S(\bu)$ for the other $\bu$, the claim follows. Indices $r_i=0$ need no separate treatment.
+\end{proof}
+\leannote{\lean{sum_cellMass}}
+
+For $n=2$ the numbers $S(\br)$ are those of \cite{L26}, since both are determined by the recurrence.
+
+\begin{lemma}\label{lem:step}
+Let $D\ge0$ and $\theta(1+D)^{n-1}\le\frac13$. If $r_i\le D$ for all $i$, then $S(\br+e_l)\le\frac32S(\br)$ for every unit vector $e_l$. Consequently $S(\br)\le(3/2)^{\sum(r_i-u_i)}S(\bu)$ for $\bu\le\br$ with $r_i\le D$.
+\end{lemma}
+\begin{proof}
+Let $\br'=\br+e_l$. The terms with $k=0$ in $S(\br')$ and $S(\br)$ agree. For $k=j+1$ we have
+\begin{gather*}
+\binom{r_l+1+k}k-\binom{r_l+k}k=\binom{r_l+1+j}j,\\
+\binom{r_i+j+1}{j+1}=\frac{r_i+j+1}{j+1}\binom{r_i+j}j\le(1+r_i)\binom{r_i+j}j .
+\end{gather*}
+Therefore
+\[
+S(\br')-S(\br)\le\theta\prod_{i\ne l}(1+r_i)\,S(\br')\le\theta(1+D)^{n-1}S(\br')\le\tfrac13S(\br').
+\]
+The second claim follows by induction on $\sum(r_i-u_i)$.
+\end{proof}
+\leannote{\lean{cumMass_step_le}, \lean{cumMass_growth}}
+
+\begin{lemma}\label{lem:hyp}
+If $r_i\ge1$ for all $i$ and $2^n\theta\prod_ir_i\le\frac12$, then $S(\br)\le2$.
+\end{lemma}
+\begin{proof}
+By $\binom{r+k}k\le(1+r)^k\le(2r)^k$ the $k$-th term of the series is at most $\bigl(2^n\theta\prod r_i\bigr)^k\le2^{-k}$.
+\end{proof}
+\leannote{\lean{cumMass_le_two}}
+
+\section{Lattice points}\label{sec:count}
+
+\begin{lemma}\label{lem:count}
+Let $m,L\ge1$ be integers, $D=L^m$ and $M=D^m$. The number of $\br\in\{1,\dots,D\}^{m+1}$ with $\prod r_i\le M$ is at least $\frac M2(\log L)^m$.
+\end{lemma}
+\begin{proof}
+Put $K=L^{m-1}$, so that $D=KL$ and $K^mD=M$. For $r_1,\dots,r_m\in[K,D]$ let $P=r_1\cdots r_m$. Then $P\le D^m=M$ and $M/P\le M/K^m=D$. Hence every $r_{m+1}\in\{1,\dots,\lfloor M/P\rfloor\}$ is admissible, and $\lfloor M/P\rfloor\ge\frac M{2P}$. Summation gives at least
+\[
+\frac M2\Bigl(\sum_{s=K}^D\frac1s\Bigr)^m\ge\frac M2\Bigl(\log\frac DK\Bigr)^m=\frac M2(\log L)^m .\qedhere
+\]
+\end{proof}
+\leannote{\lean{card_hyperbolic}}
+
+\section{Comparison of intervals}\label{sec:interval}
+
+Fix $D\ge0$. Let $I_0=[0,2^{-D})$ and $I_u=[2^{u-1-D},2^{u-D})$ for $1\le u\le D$, so that $[0,1)=\bigsqcup I_u$ and $P_r:=[0,2^{r-D})=\bigsqcup_{u\le r}I_u$. Let $\pi(t)=\dist(t,2\Z)\in[0,1]$, and let $\iota(t)$ be the index $u$ with $\pi(t)\in I_u$; for $\pi(t)=1$ put $\iota(t)=D$. The function $\pi$ is $2$-periodic and satisfies $\abs{\pi(s)-\pi(t)}\le\abs{s-t}$.
+
+\begin{lemma}\label{lem:interval}
+For every bounded interval $J\subset\R$ of positive length there is $r\le D$ such that for all $u$
+\[
+\frac{\abs{\{t\in J:\iota(t)=u\}}}{\abs J}\le8\,\frac{\abs{I_u\cap P_r}}{\abs{P_r}} .
+\]
+Consequently $\ave{g\circ\iota}_J\le8\,\ave{g\circ\iota}_{P_r}$ for every $g\ge0$, with the same $r$ for all $g$.
+\end{lemma}
+\begin{proof}
+Let $r$ be the largest value of $\iota$ on $J$ (we may take $J$ closed), and let $u\le r$. If $u\ge r-1$, then $\abs{I_u}\ge\frac14\abs{P_r}$ and the claim is clear. Let $u\le r-2$, and suppose that $\iota$ takes the value $u$ at some $s\in J$. For $t\in J$ with $\iota(t)=r$ we have $\pi(t)\ge2^{r-1-D}$ and $\pi(s)<2^{u-D}\le2^{r-2-D}$, so that $\abs J\ge\abs{t-s}\ge2^{r-2-D}=\frac14\abs{P_r}$. In one period the set $\{\iota=u\}$ has measure at most $2\abs{I_u}$, and $J$ is covered by $\lceil\abs J/2\rceil\le\max(1,\abs J)$ periods. Hence the measure of $\{t\in J:\iota(t)=u\}$ is at most $2\max(1,\abs J)\abs{I_u}$, and
+$\max(1,\abs J)\abs{P_r}\le\max(\abs{P_r},\abs J)\le4\abs J$.
+\end{proof}
+\leannote{\lean{exists_anchored}}
+
+This replaces the averaging lemma and the reflection lemma of \cite{L26}, where the constants are $4$ and $3$.
+
+\section{The weight}\label{sec:weight}
+
+\subsection{Definition}
+Let $0<\theta<1$. For $x\in\R^n$ let $\iota(x)=(\iota(x_1),\dots,\iota(x_n))$. For $\bu\in\{0,\dots,D\}^n$ let $C_\bu=I_{u_1}\times\dots\times I_{u_n}$ and $R_\bu=P_{u_1}\times\dots\times P_{u_n}$, and let $Q=C_0$. Put
+\[
+\sigma=\frac{m(\bu)}{\abs{C_\bu}/\abs Q},\qquad w=\sigma^{-(p-1)}\qquad\text{on }\{x:\iota(x)=\bu\}.
+\]
+Then $w$ is a measurable function on $\R^n$ with finitely many values, all positive, $\sigma=w^{-1/(p-1)}$, and by Lemma~\ref{lem:sum} $\sigma(R_\br)=\abs Q\,S(\br)$.
+
+\begin{proposition}\label{prop:char}
+Let $D\ge1$ and $\theta(1+D)^{n-1}\le\frac13$. Then
+\[
+4^{-p}\,\theta^{-(p-1)}\le[w]_{\Ap}\le8^{np}\,2^n\,\theta^{-(p-1)} .
+\]
+\end{proposition}
+\begin{proof}
+\emph{Upper bound.} Let $R=J_1\times\dots\times J_n$ be a box and let $r_i$ be the index given by Lemma~\ref{lem:interval} for $J_i$. Since the sets $\{\iota=\bu\}$ are products, $\ave{g\circ\iota}_R\le8^n\ave{g\circ\iota}_{R_\br}$ for every $g\ge0$. We apply this to $w$ and to $\sigma$, with the same $\br$, and it remains to estimate the product over $R_\br$. By the definitions,
+\[
+\ave w_{R_\br}\ave\sigma_{R_\br}^{p-1}
+=\sum_{\bu\le\br}\frac{\abs{C_\bu}}{\abs{R_\br}}\Bigl(\frac{\abs{C_\bu}}{\abs{R_\br}}\cdot\frac{S(\br)}{m(\bu)}\Bigr)^{p-1}.
+\]
+Let $e=\sum(r_i-u_i)$. Then $\abs{C_\bu}\le2^{-e}\abs{R_\br}$, and $S(\br)\le(3/2)^eS(\bu)\le(3/2)^e\theta^{-1}m(\bu)$ by Lemma~\ref{lem:step}. So the term is at most $2^{-e}\bigl((3/4)^e\theta^{-1}\bigr)^{p-1}\le2^{-e}\theta^{-(p-1)}$, and the sum of $2^{-e}$ over $\bu\le\br$ is at most $2^n$.
+
+\emph{Lower bound.} The box $R_{e_1}$ consists of the two cells $Q$ and $C_{e_1}$ of equal measure. On $Q$ we have $\sigma=1$, and on $C_{e_1}$ we have $\sigma=m(e_1)=\theta S(e_1)\le2\theta$. Hence $\ave\sigma\ge\frac12$, $\ave w\ge\frac12(2\theta)^{-(p-1)}$, and the product is at least $2^{-p}(2\theta)^{-(p-1)}\ge4^{-p}\theta^{-(p-1)}$.
+\end{proof}
+\leannote{\lean{le_strongAp_extremalWeight}, \lean{strongAp_extremalWeight_le}}
+
+\begin{proposition}\label{prop:norm}
+Let $H$ be the number of $\br\in\{1,\dots,D\}^n$ with $\prod r_i\le M$, where $2^n\theta M\le\frac12$. Then
+\[
+\norm{\Ms}_{L^p(w)\to L^p(w)}^p\ge2^{-np}(2\theta)^{-(p-1)}H .
+\]
+\end{proposition}
+\begin{proof}
+Let $f=\sigma\1_Q=\1_Q$. Since $w=1$ on $Q$, $\norm f_{L^p(w)}^p=\abs Q$. For $x\in C_\br$ the box $R_\br$ contains $x$ and $Q$, so $\Ms f(x)\ge\abs Q/\abs{R_\br}$. If all $r_i\ge1$, then $\abs{C_\br}=2^{-n}\abs{R_\br}$ and
+\[
+\int_{C_\br}(\Ms f)^pw\ge\Bigl(\frac{\abs Q}{\abs{R_\br}}\Bigr)^p\Bigl(\frac{\abs{C_\br}}{\abs Q\,m(\br)}\Bigr)^{p-1}\abs{C_\br}=2^{-np}\,m(\br)^{-(p-1)}\abs Q .
+\]
+For the $H$ indices in question $m(\br)=\theta S(\br)\le2\theta$ by Lemma~\ref{lem:hyp}. The cells are disjoint, and we sum over them.
+\end{proof}
+\leannote{\lean{le_strongMaximalNorm}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $m=n-1$, $L\ge1$, $D=L^m$, $M=D^m=L^{m^2}$ and suppose that $\theta\,2^{n+1}M\le1$. Then $\theta(1+D)^{n-1}\le2^m\theta M\le\frac14$ and $2^n\theta M\le\frac12$, so that both propositions apply. With Lemma~\ref{lem:count} we get
+\begin{equation}\label{eq:one}
+\norm{\Ms}^p\ge2^{-np}(2\theta)^{-(p-1)}\,\tfrac12L^{m^2}(\log L)^m .
+\end{equation}
+Given a large $A$, choose $\theta$ with $4^{-p}\theta^{-(p-1)}=A$, and let $L$ be the integral part of $(2^{-n-1}\theta^{-1})^{1/m^2}$. Then $A\le[w]_{\Ap}\le CA$, $L^{m^2}\ge c\,\theta^{-1}$ and $\log L\ge c\log A$, where $c$ depends on $n$ and $p$. By \eqref{eq:one} $\norm{\Ms}^p\ge c\,\theta^{-p}(\log A)^{n-1}\ge c\,A^{p/(p-1)}(\log A)^{n-1}$. It remains to take the $p$-th root and to replace $A$ by $[w]_{\Ap}$.
+\end{proof}
+
+Corollary~\ref{cor:fail} follows by letting $A\to\infty$.
+
+\begin{remark}
+The weights $w$ are bounded from above and from below by positive constants, so that $\Ms$ is bounded on $L^p(w)$ for each of them. In the formal version the norm is a supremum in $[0,\infty]$ over the real measurable functions of norm at most one, and its finiteness is not proved.
+\end{remark}
+
+\part*{Part II. Transfer of regularity}
+
+\section{Uncertainty inequalities on the line}\label{sec:line}
+
+We use $\widehat u(\xi)=\int e^{-2\pi ix\cdot\xi}u(x)\dd x$ on Euclidean spaces, and $\abs D^\alpha u$ is defined by the multiplier $\abs{2\pi\xi}^\alpha$. For $u\in L^2(\R)$ the norms $\norm{\abs{t-t_0}^\beta u}_2$ and $\norm{\abs D^\alpha u}_2=\norm{\abs{2\pi\xi}^\alpha\widehat u}_2$ are understood as elements of $[0,\infty]$.
+
+\begin{proposition}\label{prop:loc}
+Let $u\in L^2(\R)$, $t_0\in\R$, $\alpha,\beta>0$, and let $r,\rho>0$ satisfy $r\rho\le\pi/8$. Then
+\[
+\norm u_2\le2\bigl(r^{-\beta}\norm{\abs{t-t_0}^\beta u}_2+\rho^{-\alpha}\norm{\abs D^\alpha u}_2\bigr).
+\]
+\end{proposition}
+\begin{proof}
+Let $u_1=u\1_{\{\abs{t-t_0}<r\}}$, $u_2=u-u_1$ and $K=\{\xi:2\pi\abs\xi\ge\rho\}$. Then
+\[
+\norm u_2=\norm{\widehat u}_2\le\norm{\1_K\widehat u}_2+\norm{\widehat u_2}_2+\norm{\1_{K^c}\widehat u_1}_2 .
+\]
+The first term is at most $\rho^{-\alpha}\norm{\abs D^\alpha u}_2$, and the second is $\norm{u_2}_2\le r^{-\beta}\norm{\abs{t-t_0}^\beta u}_2$. Since $\abs{\widehat u_1}\le\norm{u_1}_1\le\sqrt{2r}\,\norm u_2$ and $\abs{K^c}=\rho/\pi$, the third is at most $\sqrt{2r\rho/\pi}\,\norm u_2\le\frac12\norm u_2$.
+\end{proof}
+\leannote{\lean{localisation}}
+
+In \lean{localisation} the parameter is $\sigma=\rho/(2\pi)$, so that the condition $r\rho\le\pi/8$ reads $16r\sigma\le1$ and the factor $\rho^{-\alpha}$ is $(2\pi\sigma)^{-\alpha}$.
+
+\begin{corollary}\label{cor:add}
+Let $u\in L^2(\R)$, $t_0\in\R$, $\alpha,\beta>0$ and $b\ge0$. Then
+\[
+b^{\frac{\alpha\beta}{\alpha+\beta}}\norm u_2\le2\Bigl(\frac8\pi\Bigr)^{\beta/2}b^\beta\,\norm{\abs{t-t_0}^\beta u}_2+2\Bigl(\frac8\pi\Bigr)^{\alpha/2}\norm{\abs D^\alpha u}_2 .
+\]
+\end{corollary}
+\begin{proof}
+For $b=0$ the left-hand side is zero. For $b>0$ let $\kappa=\sqrt{\pi/8}$ and $s=b^{\beta/(\alpha+\beta)}$, take $r=\kappa/s$ and $\rho=\kappa s$, and multiply by $s^\alpha=b^{\alpha\beta/(\alpha+\beta)}$. Then $s^{\alpha}r^{-\beta}=\kappa^{-\beta}s^{\alpha+\beta}=\kappa^{-\beta}b^\beta$ and $s^\alpha\rho^{-\alpha}=\kappa^{-\alpha}$.
+\end{proof}
+\leannote{\lean{uncertainty_additive}}
+
+\begin{remark}\label{rem:dil}
+Equivalently, one may first take $b=1$ and then use dilations. The dilation $u\mapsto\lambda^{1/2}u(\lambda\,\cdot)$ multiplies $\norm{\abs D^\alpha u}_2^2$ by $\lambda^{2\alpha}$ and $\norm{\abs t^\beta u}_2^2$ by $\lambda^{-2\beta}$, so that the parameter $b$ is produced by $\lambda=b^{-\beta/(\alpha+\beta)}$; this is the value of $\lambda$ to be used with $b=\abs\varphi$ (in \cite[Section~2]{A26} the exponent reads $-2\beta/(\beta+\alpha)$).
+\end{remark}
+
+\begin{proposition}[Heisenberg, Pauli, Weyl]\label{prop:heis}
+For all $u\in L^2(\R)$ and $t_0\in\R$
+\[
+\norm u_2^2\le2\,\norm{(t-t_0)u}_2\,\norm{Du}_2 ,
+\]
+with equality for $t_0=0$ and $u(t)=e^{-\pi t^2}$. Consequently $b\norm u_2^2\le b^2\norm{(t-t_0)u}_2^2+\norm{Du}_2^2$ for $b\ge0$.
+\end{proposition}
+\begin{proof}
+If one of the norms on the right is zero, then $u=0$; so we may assume that both are finite. Let $q(t)=t-t_0$ and $u_h(t)=u(t+h)$. The substitution $t\mapsto t+h$ gives $\int q\,u\,\overline{u_{-h}}=\int(q+h)\,u_h\,\overline u$, hence
+\[
+h\int u_h\overline u=\int q\,u\,\overline{(u_{-h}-u)}-\int q\,(u_h-u)\,\overline u .
+\]
+Since $\widehat{u_h}=e^{2\pi ih\xi}\widehat u$ and $\abs{e^{ia}-1}\le\abs a$, we have $\norm{u_{\pm h}-u}_2\le h\norm{Du}_2$ for $h>0$. Therefore
+\[
+h\norm u_2^2\le h\norm u_2\cdot h\norm{Du}_2+2h\,\norm{qu}_2\norm{Du}_2 .
+\]
+Divide by $h$ and let $h\to0$. For the Gaussian, integration by parts gives $4\pi\int t^2e^{-2\pi t^2}\dd t=\int e^{-2\pi t^2}\dd t$, and $\widehat u=u$. The last claim is the inequality $2xy\le x^2+y^2$.
+\end{proof}
+\leannote{\lean{heisenberg}, \lean{heisenberg_additive}, \lean{heisenberg_gauss}}
+
+\begin{remark}\label{rem:entropy}
+In terms of squares, Corollary~\ref{cor:add} with $b=1$ gives \eqref{eq:A} with $A_{\alpha,\beta}=4\bigl((8/\pi)^\alpha+(8/\pi)^\beta\bigr)$. The proof by entropy in \cite[Section~3]{A26} gives
+\[
+\norm u_2\le M\,\norm{\abs t^\beta u}_2^{\frac\alpha{\alpha+\beta}}\norm{\abs D^\alpha u}_2^{\frac\beta{\alpha+\beta}},\qquad
+M=\Bigl(\frac{K_{2\alpha}K_{2\beta}}{\pi e}\Bigr)^{\frac{\alpha\beta}{\alpha+\beta}},\quad K_s=2(es)^{1/s}\,\Gamma\bigl(1+\tfrac1s\bigr),
+\]
+and by the inequality between the weighted arithmetic and geometric means \eqref{eq:A} holds with $A_{\alpha,\beta}=a^ab^bM^2$, where $a=\frac\alpha{\alpha+\beta}$ and $b=\frac\beta{\alpha+\beta}$. For $\alpha=\beta=1$ this is $A_{1,1}=1$, the optimal value. For the other exponents which we tried numerically it is smaller than the constant of Corollary~\ref{cor:add}.
+\end{remark}
+
+\section{Kinetic equations}\label{sec:kin}
+
+Let $V$ be a finite-dimensional Euclidean space, and denote by $\widehat f(t,\varphi,\xi)$ the partial Fourier transform of $f\in L^2(\R\times V\times V)$ in $(x,v)$. It is the function in $L^2$, unique up to null sets, which for almost every $t$ agrees with the Fourier transform of $f(t,\cdot)$. As in \cite{A26} let $\Gamma f(t,x,v)=f(t,x+tv,v)$, which is unitary on $L^2$ and satisfies $T=\Gamma^{-1}\partial_t\Gamma$ on smooth functions. For $f\in L^2(\R\times V\times V)$ we define the three norms by
+\begin{align*}
+\norm{\abs{D_x}^\gamma f}_2&=\norm{\abs{2\pi\varphi}^\gamma\widehat f}_2,\qquad
+\norm{\abs{D_v}^\beta f}_2=\norm{\abs{2\pi\xi}^\beta\widehat f}_2,\\
+\norm{\abs T^\alpha f}_2&=\norm{\abs{2\pi\tau}^\alpha\mathcal F_t\widehat{\Gamma f}}_2,
+\end{align*}
+where $\mathcal F_t$ is the Fourier transform in $t$ and $\tau$ is the dual variable.
+
+\begin{lemma}\label{lem:flow}
+$\widehat{\Gamma f}(t,\varphi,\xi)=\widehat f(t,\varphi,\xi-t\varphi)$ almost everywhere, and the map $(\varphi,\xi)\mapsto(\varphi,\xi-t\varphi)$ preserves Lebesgue measure.
+\end{lemma}
+\begin{proof}
+For integrable functions of $(x,v)$ this is the substitution $x\mapsto x+tv$, because $\langle x+tv,\varphi\rangle+\langle v,\xi-t\varphi\rangle=\langle x,\varphi\rangle+\langle v,\xi\rangle$. The general case follows, since both sides are isometric in $L^2(V\times V)$ for fixed $t$.
+\end{proof}
+\leannote{\lean{alongFlow_fibre}, \lean{measurePreserving_dualFlow}}
+
+\begin{proof}[Proof of Theorems~\ref{thm:kin} and~\ref{thm:kinone}]
+This is the argument of \cite[Section~2]{A26}. Let $g=\widehat{\Gamma f}$. By Lemma~\ref{lem:flow} the squares of the three norms are the integrals over $(\varphi,\xi)$ of
+\[
+\abs{2\pi\varphi}^{2\gamma}\norm{u}_2^2,\qquad\int_\R\abs{2\pi(\xi-t\varphi)}^{2\beta}\abs{u(t)}^2\dd t,\qquad\norm{\abs{D}^\alpha u}_2^2,\qquad u=g(\cdot,\varphi,\xi).
+\]
+For $\varphi=0$ the first expression is zero, since $\gamma>0$, and there is nothing to prove. Let $\varphi\ne0$ and let $t_0\varphi$ be the orthogonal projection of $\xi$ on $\R\varphi$. Then
+\begin{equation}\label{eq:proj}
+\abs{\xi-t\varphi}^2=\dist(\xi,\R\varphi)^2+\abs{t-t_0}^2\abs\varphi^2\ge\abs{t-t_0}^2\abs\varphi^2 .
+\end{equation}
+So Corollary~\ref{cor:add} with $b=2\pi\abs\varphi$ bounds $\abs{2\pi\varphi}^\gamma\norm u_2$, $\gamma=\frac{\alpha\beta}{\alpha+\beta}$, by the corresponding combination of the square roots of the other two expressions; Theorem~\ref{thm:kin} follows by Minkowski's inequality in $L^2(\dd\varphi\dd\xi)$. For $\alpha=\beta=1$ we use the last claim of Proposition~\ref{prop:heis} and integrate.
+\end{proof}
+
+\begin{remark}\label{rem:mult}
+Integrating the multiplicative inequality of Proposition~\ref{prop:heis} instead of the additive one and applying the Cauchy--Schwarz inequality gives the scale-invariant form
+\[
+\Norm{\abs{D_x}^{1/2}f}_2^2\le2\,\norm{\nabla_vf}_2\,\norm{Tf}_2 ,
+\]
+from which Theorem~\ref{thm:kinone} follows by $2xy\le x^2+y^2$ (and conversely, by rescaling $t$ and $v$). On paper the same inequality follows directly from the commutator $[A,T]=-\abs{D_x}$ for the self-adjoint operator $A=\sum_j R_j\partial_{v_j}$ with $R_j=\partial_{x_j}\abs{D_x}^{-1}$, since $\norm{Af}_2\le\norm{\nabla_vf}_2$.
+\end{remark}
+
+\begin{proposition}\label{prop:opt}
+The constant one in Theorem~\ref{thm:kinone} is optimal: for every $\varepsilon>0$ and every $V\ne0$ there is $f\ne0$ in $L^2(\R\times V\times V)$ with finite norms such that $\norm{\nabla_vf}_2^2+\norm{Tf}_2^2\le(1+\varepsilon)\,\norm{\abs{D_x}^{1/2}f}_2^2$.
+\end{proposition}
+\begin{proof}
+Let $G(t)=e^{-t^2/2}$, for which $\norm{DG}_2^2=\norm{tG}_2^2=\frac12\norm G_2^2$. Let $\chi$ be the indicator function of $\{(\varphi,\xi):1\le2\pi\abs\varphi\le2,\ 2\pi\abs\xi\le\delta\}$, let $b=2\pi\abs\varphi$, and put
+\[
+g(t,\varphi,\xi)=\chi(\varphi,\xi)\,G\bigl(b^{1/2}(t-t_0(\varphi,\xi))\bigr),
+\]
+where $t_0(\varphi,\xi)\varphi$ is the projection of $\xi$ on $\R\varphi$. This is a function in $L^2$, and there is $f\in L^2$ with $\widehat{\Gamma f}=g$. For fixed $(\varphi,\xi)$ and $u=g(\cdot,\varphi,\xi)$ we have $\norm{Du}_2^2=b^2\norm{(t-t_0)u}_2^2=\frac b2\norm u_2^2$. By the equality in \eqref{eq:proj}
+\[
+\norm{Du}_2^2+\int\abs{2\pi(\xi-t\varphi)}^2\abs u^2\dd t=\bigl(b+4\pi^2\dist(\xi,\R\varphi)^2\bigr)\norm u_2^2\le(1+\delta^2)\,b\,\norm u_2^2
+\]
+because $b\ge1$. Integration over $(\varphi,\xi)$ gives the claim with $\varepsilon=\delta^2$. For $\dim V=1$ the distance vanishes and there is equality.
+\end{proof}
+
+This proposition is not formalised; the optimality on the line is part of the formal version (\lean{heisenberg_gauss}).
+
+\section{The formal version}\label{sec:formal}
+
+The Lean library \texttt{StrongMaximalAndKinetic} (Lean~v4.36.0, Mathlib~v4.36.0) consists of the modules \texttt{MassRecurrence}, \texttt{LatticeCount}, \texttt{IntervalPartition}, \texttt{StrongMaximal}, \texttt{ExtremalWeight} and \texttt{LowerBound} for the first part, and \texttt{FourierL2}, \texttt{Uncertainty}, \texttt{PartialFourier} and \texttt{Kinetic} for the second. Names are given without the prefix \texttt{StrongMaximalAndKinetic}; auxiliary declarations are listed in Appendix~\ref{app:declarations}. The only axioms used are the three standard ones, \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. We add some comments on the definitions.
+
+\begin{enumerate}[label=(\alph*)]
+\item The boxes in \lean{strongMaximal} and \lean{strongAp} are the closed boxes $\prod[a_i,b_i]$ with $a_i<b_i$. Averages are not changed if boundaries are added or removed. On paper, the supremum over closed boxes containing $x$ agrees with the supremum over open or half-open ones (a box whose closure contains $x$ is contained in slightly larger open boxes containing $x$, with almost the same average); the equivalence with open boxes and the measurability of $\Ms f$ are not proved in this library (both are formalised in~\cite{FP26}). Instead, \lean{weightedNorm} is defined with the lower Lebesgue integral in $[0,\infty]$, which needs no measurability hypothesis and suffices for the lower bound on \lean{strongMaximalNorm} and for Corollary~\ref{cor:fail}. Moreover, \lean{strongMaximalNorm} takes the supremum over real-valued measurable functions $f$ of norm at most one; for the positive sublinear operator $\Ms$ this agrees on paper with the norm on complex-valued functions.
+\item Integrals and norms are taken in $[0,\infty]$, so that there is no convention for divergent integrals. The power $w^{-1/(p-1)}$ in \lean{strongAp} is taken in $[0,\infty]$, and so it is $\infty$ at the zeros of $w$. If a given box intersects both $\{w\le0\}$ and $\{w>0\}$ in sets of positive measure, then $[w]_{\Ap}=\infty$ (\lean{strongAp_eq_top}, which takes the box as a hypothesis; the existence of such a box for every nonnegative measurable function vanishing on a set of positive measure, but not almost everywhere, is noted on paper only). The zero function is not a weight; the formula gives the value $0$ for it, because $0\cdot\infty=0$. In \lean{no_smaller_power} the weights are positive everywhere and the characteristic is assumed to be finite; this makes the negative statement stronger than for weights which are positive almost everywhere.
+\item The Fourier transform on $L^2$ is that of Mathlib, turned into a function (\lean{fourierL2}); by \lean{fourierL2_ae_eq} it is given by the integral for integrable functions.
+\item The partial Fourier transform is constructed for all functions in $L^2$ (\lean{exists_partialFourier}) and shown to be unique. The quantities \lean{xEnergy}, \lean{vEnergy} and \lean{transportEnergy} are the squares of the three norms defined in Section~\ref{sec:kin}.
+\item The differential operators $\nabla_v$ and $T=\partial_t+v\cdot\nabla_x$ do not occur directly in the formal statements. Both \lean{transportEnergy} and \lean{vEnergy} are defined on the Fourier side, as weighted integrals of $\abs{\mathcal F_t\widehat{\Gamma f}}^2$ and $\abs{\widehat f}^2$; the operator identity $T=\Gamma^{-1}\partial_t\Gamma$ and the identification of \lean{transportEnergy} with $\norm{\abs T^\alpha f}_2^2$ (for $\alpha=1$, the $L^2$ norm of the distributional derivative $(\partial_t+v\cdot\nabla_x)f$) and of \lean{vEnergy} at $\beta=1$ with $\norm{\nabla_vf}_2^2$ are on paper only.
+\end{enumerate}
+
+The following are proved or noted on paper only: Proposition~\ref{prop:opt}; the remarks (including the entropy constants in Remark~\ref{rem:entropy} and the multiplicative inequality and commutator argument in Remark~\ref{rem:mult}); the comparisons with \cite{L26} and \cite{OR26} (in particular the agreement of $S(\br)$ for $n=2$ with the polynomials of \cite{L26} and the comparison of Lemma~\ref{lem:interval} with its averaging and reflection lemmas); the identification of the Fourier-side energies with the differential operators $\nabla_v$ and $T$ in~(e); and, in~(a) and~(b), the equivalence of closed and open boxes, the measurability of $\Ms f$, the equality of the operator norm on real and complex functions, and the existence of a box meeting both $\{w=0\}$ and $\{w>0\}$ in positive measure. Upper bounds for $\Ms$, the finiteness of its operator norm in Part~I, the entropy inequality, and optimal constants for $(\alpha,\beta)\ne(1,1)$ are not treated.
+
+\emph{Related formalisations.} Neither of the following Lean~4 libraries is used here. Formal Papers~\cite{FP26} (revision \texttt{bad0998}) formalises the strong maximal operator and its lower semicontinuity and measurability (\nolinkurl{StrongMaximal/DyadicGrid.lean}: \nolinkurl{MeasureTheory.strongMaximal}, \nolinkurl{lt_strongMaximal_iff_open}, \nolinkurl{lowerSemicontinuous_strongMaximal}, \nolinkurl{measurable_strongMaximal}), the rectangular $A_p$ characteristic and the weighted upper bounds of Ombrosi and Rey~\cite{OR26} (\nolinkurl{StrongMaximal/StrongWeight.lean} and seven accompanying modules), the directional Heisenberg--Pauli--Weyl inequality on $L^2$ in $[0,\infty]$ with arbitrary centres and the Gaussian equality case, proved by smoothing (\nolinkurl{Fourier/Uncertainty/HeisenbergL2.lean}: \nolinkurl{lintegral_directional_heisenberg_uncertainty_L2}, \nolinkurl{directional_heisenberg_eq_gaussian_L2}), higher-order multiplicative uncertainty inequalities for exponents $\ge2$ (\nolinkurl{Uncertainty/HigherOrderInequalities.lean}), and the Galilean group for kinetic transport (\nolinkurl{KineticTransport/GalileanGroup.lean}). Lerner's lower bound and its multi-dimensional extension, the additive uncertainty inequality on the line for all $\alpha,\beta>0$, the partial Fourier transform on $L^2$, and the kinetic uncertainty inequalities of Theorems~\ref{thm:kin} and~\ref{thm:kinone} are not in~\cite{FP26}. Tau~Ceti~\cite{TauCeti} (revision \texttt{a6aa3845}) has no overlap with the results formalised here.
+
+The script \nolinkurl{verify_strong_maximal_and_kinetic_uncertainty.py} is a numerical check only: it tests the lemmas of Part~I on random boxes and the constants of Section~\ref{sec:line} by exact and floating-point computations.
+
+\appendix
+\section{Declarations by module}\label{app:declarations}
+
+Besides the declarations cited in the text, the modules of \texttt{StrongMaximalAndKinetic} contain the following declarations.
+
+{\footnotesize\raggedright\setlength{\parskip}{3pt}
+\noindent\texttt{MassRecurrence}: \lean{choose_le_pow}, \lean{chooseProd}, \lean{chooseProd_nonneg}, \lean{chooseProd_zero}, \lean{summable_chooseProd}, \lean{cumMass}, \lean{cellMass}, \lean{below}, \lean{mem_below}, \lean{one_le_cumMass}, \lean{cumMass_pos}, \lean{cumMass_zero}, \lean{sum_chooseProd}, \lean{sum_theta_cumMass}, \lean{cellMass_pos}, \lean{theta_cumMass_le_cellMass}, \lean{chooseProd_step}, \lean{cumMass_step}.\par
+\noindent\texttt{LatticeCount}: \lean{hyperbolic}, \lean{mem_hyperbolic}, \lean{log_le_sum_inv}.\par
+\noindent\texttt{IntervalPartition}: \lean{tri}, \lean{tri_le_abs_sub}, \lean{tri_nonneg}, \lean{tri_le_add}, \lean{continuous_tri}, \lean{tri_periodic}, \lean{tri_of_abs_le}, \lean{idx}, \lean{idx_le}, \lean{lt_idx_iff}, \lean{tri_lt_of_idx}, \lean{le_tri_of_idx}, \lean{idx_periodic}, \lean{measurable_idx}, \lean{len}, \lean{len_zero}, \lean{len_succ}, \lean{len_pos}, \lean{len_le}, \lean{half_le_len}, \lean{lo}, \lean{lo_nonneg}, \lean{two_pow_sub_lo}, \lean{idx_of_mem}, \lean{volume_idx_period}, \lean{volume_idx_le}, \lean{ker}, \lean{ker_nonneg}.\par
+\noindent\texttt{StrongMaximal}: \lean{strongMaximalNorm_le}, \lean{volume_box}, \lean{strongAp_one}, \lean{laverage_le_strongMaximal}.\par
+\noindent\texttt{ExtremalWeight}: \lean{idxv}, \lean{measurable_idxv}, \lean{sigmaVal}, \lean{weightVal}, \lean{extremalWeight}, \lean{lenProd_pos}, \lean{sigmaVal_pos}, \lean{weightVal_pos}, \lean{extremalWeight_pos}, \lean{measurable_extremalWeight}, \lean{extremalWeight_dual}, \lean{ofReal_extremalWeight_dual}, \lean{lintegral_idxv}, \lean{laverage_box_le}, \lean{cell}, \lean{corner}, \lean{measurableSet_cell}, \lean{idxv_of_mem_cell}, \lean{volume_cell}, \lean{corner_pos}, \lean{volume_anchored}, \lean{cell_subset}, \lean{laverage_anchored_ge}, \lean{ker_prod}, \lean{ker_prod_le}, \lean{sum_half_pow_le}, \lean{anchored_estimate}.\par
+\noindent\texttt{LowerBound}: \lean{weight_estimates}, \lean{exists_weight}.\par
+\noindent\texttt{FourierL2}: \lean{sqNorm}, \lean{eLpNorm_two_eq}, \lean{sqNorm_eq}, \lean{fourierL2_eq}, \lean{memLp_fourierL2}, \lean{eLpNorm_fourierL2}, \lean{fourierL2_congr}, \lean{fourierL2_sub}, \lean{eLpNorm_fourierL2_sub}, \lean{continuous_fourier_of_integrable}, \lean{exists_integrable_close}, \lean{fourierL2_comp}.\par
+\noindent\texttt{Uncertainty}: \lean{posMoment}, \lean{freqMoment}, \lean{lintegral_far_le}, \lean{kap}, \lean{kap_pos}, \lean{fourierL2_translate}, \lean{eLpNorm_translate_sub_le}, \lean{commutator_identity}, \lean{gauss}, \lean{integral_sq_mul_gauss}.\par
+\noindent\texttt{PartialFourier}: \lean{sqNorm_prod}, \lean{measurable_sqNorm_fibre}, \lean{memLp_two_iff}, \lean{memLp_fibre}, \lean{stronglyMeasurable_fourier_fibre}, \lean{partialFourier}, \lean{partialFourier_spec}, \lean{partialFourier_unique}.\par
+\noindent\texttt{Kinetic}: \lean{Phase}, \lean{flow}, \lean{dualFlow}, \lean{inner_flow}, \lean{continuous_flow}, \lean{continuous_dualFlow}, \lean{measurePreserving_flow}, \lean{alongFlow}, \lean{measurePreserving_skewFlow}, \lean{memLp_alongFlow}, \lean{fourierL2_flow}, \lean{flowFourier}, \lean{energy_eq}, \lean{transportEnergy_eq}, \lean{norm_mul_abs_sub_le}, \lean{posMoment_le}.\par
+}
+
+\begin{thebibliography}{99}
+\bibitem{AMUXY} R. Alexandre, Y. Morimoto, S. Ukai, C.-J. Xu and T. Yang, \emph{Uncertainty principle and kinetic equations}, J. Funct. Anal. \textbf{255} (2008), no.~8, 2013--2066.
+\bibitem{A26} P. Auscher, \emph{Kinetic transfer of regularity in any dimension from uncertainty inequalities on the real line}, preprint, arXiv:2611.30703v1 (2026).
+\bibitem{BK84} R. Bagby and D. S. Kurtz, \emph{$L(\log L)$ spaces and weights for the strong maximal function}, J. Anal. Math. \textbf{44} (1984/85), 21--31.
+\bibitem{Be75} W. Beckner, \emph{Inequalities in Fourier analysis}, Ann. of Math. (2) \textbf{102} (1975), no.~1, 159--182.
+\bibitem{BBM75} I. Bia\l ynicki-Birula and J. Mycielski, \emph{Uncertainty relations for information entropy in wave mechanics}, Comm. Math. Phys. \textbf{44} (1975), no.~2, 129--132.
+\bibitem{Bo02} F. Bouchut, \emph{Hypoelliptic regularity in kinetic equations}, J. Math. Pures Appl. (9) \textbf{81} (2002), no.~11, 1135--1159.
+\bibitem{B93} S. M. Buckley, \emph{Estimates for operator norms on weighted spaces and reverse Jensen inequalities}, Trans. Amer. Math. Soc. \textbf{340} (1993), no.~1, 253--272.
+\bibitem{CP84} M. G. Cowling and J. F. Price, \emph{Bandwidth versus time concentration: the Heisenberg--Pauli--Weyl inequality}, SIAM J. Math. Anal. \textbf{15} (1984), no.~1, 151--165.
+\bibitem{F78} W. G. Faris, \emph{Inequalities and uncertainty principles}, J. Math. Phys. \textbf{19} (1978), no.~2, 461--466.
+\bibitem{FS97} G. B. Folland and A. Sitaram, \emph{The uncertainty principle: a mathematical survey}, J. Fourier Anal. Appl. \textbf{3} (1997), no.~3, 207--238.
+\bibitem{FP26} The Formal Papers Authors, \emph{Formal Papers: A Shared Lean~4 Library and Formalized Paper Corpus}, \url{https://github.com/google-deepmind/formal-papers}, revision \texttt{bad0998} (2026).
+\bibitem{H57} I. I. Hirschman, Jr., \emph{A note on entropy}, Amer. J. Math. \textbf{79} (1957), no.~1, 152--156.
+\bibitem{L26} A. K. Lerner, \emph{Failure of the linear $A_2$ bound for the strong maximal operator}, preprint, arXiv:2609.14008v1 (2026).
+\bibitem{LPR17} T. Luque, C. P\'erez and E. Rela, \emph{Reverse H\"older property for strong weights and general measures}, J. Geom. Anal. \textbf{27} (2017), no.~1, 162--182.
+\bibitem{OR26} S. Ombrosi and G. Rey, \emph{Improved weighted bounds for the strong maximal function}, preprint, arXiv:2609.17246v1 (2026).
+\bibitem{P83} J. F. Price, \emph{Inequalities and local uncertainty principles}, J. Math. Phys. \textbf{24} (1983), no.~7, 1711--1714.
+\bibitem{P87} J. F. Price, \emph{Sharp local uncertainty inequalities}, Studia Math. \textbf{85} (1987), no.~1, 37--45.
+\bibitem{Ser26} D. Serikov, \emph{Local matrix-weighted maximal operators, a threshold for damped singular integrals, and the transfer of regularity for kinetic shifts}, v1.0.0 (2026), \url{https://github.com/dimaq12/local-matrix-maximal-and-kinetic-transfer-lean}.
+\bibitem{TauCeti} The Tau Ceti Contributors, \emph{TauCeti}, Lean~4 library, \url{https://github.com/TauCetiProject/TauCeti}, revision \texttt{a6aa3845} (2026).
+\end{thebibliography}
+\end{document}

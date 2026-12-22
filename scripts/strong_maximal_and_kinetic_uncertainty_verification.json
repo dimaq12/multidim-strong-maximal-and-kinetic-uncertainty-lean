@@ -1,0 +1,218 @@
+{
+ "mass_series": {
+  "pass": true,
+  "max_relative_error": 2.220446049250313e-16
+ },
+ "step_ratio_and_hyperbolic_region": {
+  "pass": true,
+  "rows": [
+   {
+    "n": 2,
+    "D": 4,
+    "max_step_ratio": 1.1612903225806448,
+    "max_on_hyperbolic_region": 1.3185419295179233
+   },
+   {
+    "n": 2,
+    "D": 32,
+    "max_step_ratio": 1.129411764705883,
+    "max_on_hyperbolic_region": 1.2801044974779017
+   },
+   {
+    "n": 2,
+    "D": 128,
+    "max_step_ratio": 1.1260997067448668,
+    "max_on_hyperbolic_region": 1.276116077006571
+   },
+   {
+    "n": 3,
+    "D": 4,
+    "max_step_ratio": 1.0951233623619119,
+    "max_on_hyperbolic_region": 1.2011994513872442
+   },
+   {
+    "n": 3,
+    "D": 20,
+    "max_step_ratio": 1.066853415399959,
+    "max_on_hyperbolic_region": 1.141590571343183
+   },
+   {
+    "n": 4,
+    "D": 6,
+    "max_step_ratio": 1.0481372437307601,
+    "max_on_hyperbolic_region": 1.1004740898115153
+   }
+  ]
+ },
+ "lattice_points": {
+  "pass": true,
+  "rows": [
+   {
+    "n": 2,
+    "L": 2,
+    "count": 3,
+    "bound": 0.6931471805599453
+   },
+   {
+    "n": 2,
+    "L": 50,
+    "count": 207,
+    "bound": 97.80057513570365
+   },
+   {
+    "n": 2,
+    "L": 400,
+    "count": 2468,
+    "bound": 1198.2929094215963
+   },
+   {
+    "n": 3,
+    "L": 2,
+    "count": 44,
+    "bound": 3.843624111345611
+   },
+   {
+    "n": 3,
+    "L": 4,
+    "count": 1662,
+    "bound": 245.9919431261191
+   },
+   {
+    "n": 3,
+    "L": 8,
+    "count": 50962,
+    "bound": 8855.709952540286
+   },
+   {
+    "n": 4,
+    "L": 2,
+    "count": 3064,
+    "bound": 85.25431090916594
+   },
+   {
+    "n": 4,
+    "L": 3,
+    "count": 282915,
+    "bound": 13049.523521256267
+   }
+  ]
+ },
+ "interval_comparison": {
+  "pass": true,
+  "max_ratio": 3.996923680620328,
+  "bound": 8
+ },
+ "characteristic": {
+  "pass": true,
+  "rows": [
+   {
+    "n": 2,
+    "D": 8,
+    "p": 1.5,
+    "largest_value_times_theta_power": 0.7663851725351843,
+    "anchored_value_times_theta_power": 0.5491827238015407
+   },
+   {
+    "n": 2,
+    "D": 8,
+    "p": 2.0,
+    "largest_value_times_theta_power": 0.6924087946911964,
+    "anchored_value_times_theta_power": 0.33510085354035973
+   },
+   {
+    "n": 2,
+    "D": 8,
+    "p": 3.0,
+    "largest_value_times_theta_power": 0.6699746344735746,
+    "anchored_value_times_theta_power": 0.14351315071429985
+   },
+   {
+    "n": 2,
+    "D": 24,
+    "p": 2.0,
+    "largest_value_times_theta_power": 0.7040579885279145,
+    "anchored_value_times_theta_power": 0.3339160839160823
+   },
+   {
+    "n": 3,
+    "D": 5,
+    "p": 1.5,
+    "largest_value_times_theta_power": 0.7162372204022744,
+    "anchored_value_times_theta_power": 0.5445285922448724
+   },
+   {
+    "n": 3,
+    "D": 5,
+    "p": 2.0,
+    "largest_value_times_theta_power": 0.6409848098501845,
+    "anchored_value_times_theta_power": 0.3332846161451312
+   },
+   {
+    "n": 3,
+    "D": 5,
+    "p": 3.0,
+    "largest_value_times_theta_power": 0.5581488182690109,
+    "anchored_value_times_theta_power": 0.1429551679237095
+   }
+  ]
+ },
+ "uncertainty_on_the_line": {
+  "pass": true,
+  "rows": [
+   {
+    "alpha": 0.5,
+    "beta": 1.0,
+    "lowest_eigenvalue": 1.0173880777259863,
+    "from_the_elementary_constant": 0.06035369858607676,
+    "from_the_entropic_constant": 0.9916453784779474
+   },
+   {
+    "alpha": 1.0,
+    "beta": 1.0,
+    "lowest_eigenvalue": 0.9999999999996945,
+    "from_the_elementary_constant": 0.04908738521234052,
+    "from_the_entropic_constant": 0.9999999999999993
+   },
+   {
+    "alpha": 1.0,
+    "beta": 2.0,
+    "lowest_eigenvalue": 1.0603620904658373,
+    "from_the_elementary_constant": 0.027682320393814488,
+    "from_the_entropic_constant": 1.0157602964166652
+   },
+   {
+    "alpha": 2.0,
+    "beta": 1.0,
+    "lowest_eigenvalue": 1.0603620906944997,
+    "from_the_elementary_constant": 0.027682320393814488,
+    "from_the_entropic_constant": 1.015760296416665
+   },
+   {
+    "alpha": 2.0,
+    "beta": 2.0,
+    "lowest_eigenvalue": 1.3967282305122706,
+    "from_the_elementary_constant": 0.01927657109587765,
+    "from_the_entropic_constant": 1.2421095878296522
+   },
+   {
+    "alpha": 0.5,
+    "beta": 2.0,
+    "lowest_eigenvalue": 0.977273075171688,
+    "from_the_elementary_constant": 0.030939350072704458,
+    "from_the_entropic_constant": 0.9125699309861948
+   },
+   {
+    "alpha": 1.5,
+    "beta": 0.75,
+    "lowest_eigenvalue": 0.9963692570690856,
+    "from_the_elementary_constant": 0.04112228854909535,
+    "from_the_entropic_constant": 0.9742785792574932
+   }
+  ]
+ },
+ "dilation_exponent": {
+  "pass": true,
+  "max_relative_error": 1.9984014443252818e-15
+ },
+ "all_pass": true
+}
